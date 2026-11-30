@@ -39,3 +39,5 @@
 [![Nyambogo mock up](img/nyambogo.jpg)](pdf.html#nyambogo-mock-up.pdf)
 - [Rhino lodge project](https://photos.app.goo.gl/svp7DDeZQBVwNHdx5)
 [![Rhino lodge project](img/rhino-lodge.jpg)](https://photos.app.goo.gl/svp7DDeZQBVwNHdx5)
+- [Mereshi Camp - Serengeti](pdf.html#Mereshi.pdf)
+[![Mereshi Camp - Serengeti](img/mereshi.jpg)](pdf.html#Mereshi.pdf)
