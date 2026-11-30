@@ -1,16 +1,16 @@
 ## Services
 
-- Lodge/camp construction-concept to completion
+- Lodge and camp construction — concept to completion
 - Private homes
 - Custom cabinetry
 - Custom furniture
 - Gazebos and timber decks
 - Teak laminated beams
-- Teak t&g flooring
+- Teak tongue-and-groove flooring
 - Plumbing and electrics
 - Painting
 - Cold rooms
-- Borehole digging services
-- Land acquisitions and facilitations
+- Borehole digging
+- Land acquisition and facilitation
 - Land survey and titling
 - Home renovations
