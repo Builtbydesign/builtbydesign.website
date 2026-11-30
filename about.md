@@ -1,6 +1,6 @@
 ## About Us
 
-Built by Design is a construction services company providing professional solutions throughout Tanzania — from concept through to completion.
+BuiltByDesign is a construction services company providing professional solutions throughout Tanzania — from concept through to completion.
 
 ## Julian Stephan von Mutius
 
