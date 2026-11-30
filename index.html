@@ -1,232 +1,549 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <meta charset="utf-8"/>
-  <title>BuiltByDesign</title>
-
-<style>
-  @font-face {
-    font-family: 'garogierregular';
-    src: url('css/font/garogier-webfont.woff2') format('woff2'),
-    url('css/font/garogier-webfont.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-
-  }
-
-  * { margin: 0; padding: 0;}
-
-  body, html {
-    height: 100%;
-    font-family: 'garogierregular';
-    font-size: 1em;
-    color: #555;
-    background-color: #eee;
-  }
-
-
-  #content {
-    position: relative;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    display: block; 
-    width: 70%; 
-    margin: 90px auto; 
-    line-height: 1.5em;
-    border-bottom: #ccc 2px solid;
-    padding-bottom: 2em;
-  }
-
-  #content p {
-  	margin-top: 1em;
-  	max-width: 600px;
-  }
-  
-  #content, footer {
-    font-size: 1.2em;
-  }
-
-  #content img {
-    text-align: left;
-    display: block;
-    background-color: #fff;
-    padding: 10px;
-    width: 100%;
-    height: auto;
-    max-width:600px;
-  }
-
-  .index #content {
-    background-image: url("img/home-image.jpg");
-    background-size: cover;
-    height: 100%;
-    width: 100%;
-    top: 0;
-    z-index: 1;
-    margin: 0; 
-    font-size: 1em;
-  }
-
-  .index blockquote {
-    position: absolute;
-    left: 0;
-    bottom: 5%;
-    width: 300px;
-    /*background-color: rgba(0,0,0,0.4);*/
-    padding: 1em;
-  }
-
-
-  h1, h2, h3 {
-    font-family: 'garogierregular';
-    color: #111;
-    margin: 1.2em 0 0.3em 0;
-    font-weight: lighter;
-  }
-  
-  h1 {font-size: 1.7em;}
-  h2 {font-size: 1.6em;}
-  h3 {font-size: 1.2em; }
-
-  .index blockquote h1, 
-  .index blockquote h2, 
-  .index blockquote h3 {
-    text-shadow: 0 0 10px #000;
-    color: yellow;
-    padding: 0.4em;
-    width: auto;
-    margin:  0 auto;
-    letter-spacing: 5px;
-  }
-  
-  .index blockquote h2 {
-  	font-size: 2em;
-  	line-height: 0.9em;
-  	letter-spacing: 1px;
-  }
-
-  .index blockquote h3 {
-  	letter-spacing: 3px;
-  }
-
-  .index h1, .index h2, .index h3 {
-    text-align: center;
-  }
-
-  #navigation {
-    display: block;
-    font-family: 'garogierregular';  
-    color: #000;
-    position: absolute;
-    top: 0;
-    right: 3em;
-    text-align: right;
-    z-index: 9;
-  }
-  #navigation a {
-    display: inline-block;
-    text-decoration: none;
-    margin:1em 0 0 1em;
-    font-size: 1.3em;
-    color: #333;
-    line-height: 1em;
-    color: #000;
-  }
-
-  #navigation a:hover, footer a:hover {
-    color:#596a9a;
-    text-decoration: underline;
-    }
-
-  .index footer {
-    bottom: 0; 
-    z-index: 9;
-  }
-
-  footer {
-    display: block; 
-    margin: 2em auto;
-    width:100%;
-    text-align: center;
-    line-height: 1.4em;
-    padding-bottom:1em;
-  }
-  
-  footer p {font-family:monospace;}
-  footer a {
-    color: #333;
-    text-decoration: none;
-  }
-	
-  .light {opacity: 0.6;}
-
-a#sumari-mutius, a#ecotz, a#modular {
-display: none;
-}
-.services a#sumari-mutius,
-.services a#ecotz,
-.services a#modular
- {
-display: block;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Built by Design — construction services across Tanzania. Lodges, camps, private homes, cabinetry, and more. Concept to completion.">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>Built by Design</title>
+  <link rel="icon" href="favicon.ico">
+  <style>
+    @font-face {
+  font-family: "garogierregular";
+  src: url("css/font/garogier-webfont.woff2") format("woff2"),
+       url("css/font/garogier-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
+:root {
+  --bg: #f3f1ec;
+  --surface: #fff;
+  --text: #1c1c1c;
+  --muted: #4a4a4a;
+  --accent: #3d4f7a;
+  --accent-soft: #e8ecf5;
+  --border: #d4d0c8;
+  --hero-tint: rgba(0, 0, 0, 0.35);
+  --radius: 10px;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  --font: "garogierregular", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --max: 720px;
+  --header-h: 3.5rem;
+}
 
-/*// services menu */
-.services blockquote h3  {
-  list-style: none;
-  text-align: right;
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:hover { color: #2a3858; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* —— Header / nav —— */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-h);
+  padding: 0.6rem 1.25rem;
+  background:transparent;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.brand a:hover { color: var(--accent); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
-  line-height: 1.5em;
-  font-size: 1.1em;
-  margin:0;
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
 }
-.services blockquote {
-	padding-top: 0.5em;
+
+.nav-toggle span {
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--text);
+  border-radius: 1px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem 1.15rem;
+}
+
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.02rem;
+  white-space: nowrap;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  outline: none;
+}
+
+.site-nav a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Extra links only on Services (same behaviour as before) */
+.site-nav .nav-extra { display: none; }
+body.page-services .site-nav .nav-extra { display: inline; }
+
+/* —— Content —— */
+.site-content {
+  flex: 1;
+  width: min(92%, var(--max));
+  margin: 2.25rem auto 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.site-content.is-loading {
+  opacity: 0.55;
+  min-height: 10rem;
+}
+
+.site-content .error {
+  color: #8b1a1a;
+  padding: 1rem 0;
+}
+
+.site-content h1,
+.site-content h2,
+.site-content h3 {
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--text);
+  margin: 1.35em 0 0.4em;
+  line-height: 1.25;
+}
+
+.site-content h1 { font-size: 1.85rem; margin-top: 0; }
+.site-content h2 { font-size: 1.5rem; }
+.site-content h3 { font-size: 1.2rem; }
+
+.site-content p {
+  margin: 0.9em 0 0;
+  max-width: 40rem;
+}
+
+.site-content ul {
+  margin: 1em 0;
+  padding-left: 1.25rem;
+}
+
+.site-content li { margin-bottom: 0.45em; }
+
+.site-content img {
+  margin: 1.1rem 0;
+  padding: 0.6rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: min(100%, 600px);
+}
+
+/* Projects gallery */
+body.page-projects .site-content li {
+  list-style: none;
+  margin: 0 0 1.75rem;
+}
+
+body.page-projects .site-content ul {
+  padding-left: 0;
+}
+
+body.page-projects .site-content a {
+  display: block;
+  clear: both;
+  margin-bottom: 0.35rem;
+}
+
+/* Services side block from markdown blockquote */
+body.page-services .site-content blockquote {
   float: right;
-  position: relative;
-  right: -3em;
-  top: -0.6em;
-	color: #222;
+  margin: 0 0 1.25rem 1.5rem;
+  padding: 0.75rem 1rem;
+  max-width: 14rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: right;
 }
-.services blockquote a {
-	text-decoration: none;
-	color: #555;
-}
-.services a:hover {text-decoration: underline;}
 
-.projects #content li {list-style-type:none; margin-bottom:22px;}
-	
-</style>
+body.page-services .site-content blockquote h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+body.page-services .site-content blockquote a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+body.page-services .site-content blockquote a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* —— Home hero —— */
+body.page-index .site-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-height: calc(100vh - var(--header-h) - 7rem);
+  display: flex;
+  align-items: flex-end;
+  background:
+    linear-gradient(var(--hero-tint), var(--hero-tint)),
+    #222 url("img/home-image.jpg") center / cover no-repeat;
+}
+
+body.page-index .site-content blockquote {
+  margin: 0 0 10% 5%;
+  max-width: 24rem;
+  padding: 1.25rem 1.5rem;
+  border: none;
+  background: transparent;
+}
+
+body.page-index .site-content h1,
+body.page-index .site-content h2,
+body.page-index .site-content h3 {
+  text-align: left;
+  color: #ffe566;
+  text-shadow: 0 1px 2px #000, 0 0 18px rgba(0, 0, 0, 0.7);
+  margin: 0.2em 0;
+  letter-spacing: 0.06em;
+}
+
+body.page-index .site-content h2 {
+  font-size: clamp(1.65rem, 4.5vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+body.page-index .site-content h3 {
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  opacity: 0.95;
+}
+
+body.page-index .site-footer {
+  background: transparent;
+  border-top: none;
+}
+
+/* —— Footer —— */
+.site-footer {
+  margin-top: auto;
+  padding: 1.75rem 1.25rem 2.25rem;
+  text-align: center;
+}
+
+.site-footer h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.site-footer p {
+  margin: 0.3em 0;
+  font-family: var(--mono);
+  font-size: 0.92rem;
+}
+
+.site-footer a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.muted { opacity: 0.65; }
+
+/* —— Mobile —— */
+@media (max-width: 720px) {
+  .nav-toggle { display: flex; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 0 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  body.nav-open .site-nav { display: flex; }
+
+  .site-nav a {
+    padding: 0.7rem 1.25rem;
+    white-space: normal;
+  }
+
+  body.page-index .site-content blockquote {
+    margin: 0 0 18% 0;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+  }
+
+  body.page-index .site-content h1,
+  body.page-index .site-content h2,
+  body.page-index .site-content h3 {
+    text-align: center;
+  }
+
+  body.page-services .site-content blockquote {
+    float: none;
+    max-width: none;
+    text-align: left;
+    margin: 0 0 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nav-toggle span { transition: none; }
+}
+  </style>
 </head>
-<body class="index">
+<body class="page-index">
 
-  <nav id="navigation">
-    <a href="#!home" id="index">Home</a>
-    <a href="#!about" id="about">About Us</a>
-    <a href="#!services" id="services">Services</a>
-    <a href="#!projects" id="projects">Projects</a>
-    <a href="#!sumari-mutius" id="sumari-mutius">Sumari&amp;Mutius</a>
-    <a href="http://ecotz.com/" id="ecotz" target="_blank">eco.tz</a>
-    <a href="https://builtbydesign.github.io/modular-home/" id="modular" target="_blank">Modular Homes</a>	  
-  </nav>
+  <a class="skip-link" href="#content">Skip to content</a>
 
+  <header class="site-header">
+    <div class="brand">
+      <a href="#!index" id="index" data-page="index">Built by Design</a>
+    </div>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="navigation" class="site-nav" aria-label="Main">
+      <a href="#!index" data-page="index">Home</a>
+      <a href="#!about" data-page="about">About</a>
+      <a href="#!services" data-page="services">Services</a>
+      <a href="#!projects" data-page="projects">Projects</a>
+      <a href="#!sumari-mutius" data-page="sumari-mutius" class="nav-extra">Sumari &amp; Mutius</a>
+      <a href="http://ecotz.com/" target="_blank" rel="noopener noreferrer" class="nav-extra">eco.tz</a>
+      <a href="https://builtbydesign.github.io/modular-home/" target="_blank" rel="noopener noreferrer" class="nav-extra">Modular Homes</a>
+    </nav>
+  </header>
 
-  <div id="content">
-  </div>
+  <main id="content" class="site-content" role="main" aria-live="polite"></main>
 
-
-
-  <footer>
-    <h2>contact details</h2>
-    <p>email: <a href="mailto:julesmutius@gmail.com">julesmutius@gmail.com</a></p>
-    <p>phone: <a href="tel:0782038444">255(0)782038444</a></p>
-    <p class="light">builtbydesign.org</p>
+  <footer class="site-footer">
+    <h2>Contact</h2>
+    <p><a href="mailto:julesmutius@gmail.com">julesmutius@gmail.com</a></p>
+    <p><a href="tel:+255782038444">+255 (0) 782 038 444</a></p>
+    <p class="muted">builtbydesign.org</p>
   </footer>
 
-
   <script src="marked.js"></script>
-  <script src="script.js"></script>
+  <script>
+    (function () {
+  "use strict";
+
+  const content = document.getElementById("content");
+  const nav = document.getElementById("navigation");
+  const toggle = document.querySelector(".nav-toggle");
+
+  // Must match .md filenames in the repo root
+  const pages = new Set([
+    "index",
+    "about",
+    "services",
+    "projects",
+    "sumari-mutius",
+    "modular"
+  ]);
+
+  function parseHash() {
+    const raw = (location.hash || "").replace(/^#!?\/?/, "").trim().toLowerCase();
+    if (!raw || raw === "home") return "index";
+    return pages.has(raw) ? raw : "index";
+  }
+
+  function setActive(page) {
+    document.body.className = "page-" + page;
+    document.body.classList.toggle("nav-open", false);
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+
+    nav.querySelectorAll("a[data-page]").forEach(function (a) {
+      const on = a.getAttribute("data-page") === page;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function renderMarkdown(text) {
+    if (typeof marked === "undefined") return text;
+    // Support both older marked() and newer marked.parse()
+    if (typeof marked.parse === "function") return marked.parse(text);
+    if (typeof marked === "function") return marked(text);
+    return text;
+  }
+
+  async function loadPage(page) {
+    setActive(page);
+    content.classList.add("is-loading");
+    content.innerHTML = "";
+
+    try {
+      const res = await fetch(page + ".md", { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      content.innerHTML = renderMarkdown(text);
+      document.title =
+        page === "index"
+          ? "Built by Design"
+          : page
+              .split("-")
+              .map(function (w) {
+                return w.charAt(0).toUpperCase() + w.slice(1);
+              })
+              .join(" ") + " · Built by Design";
+    } catch (err) {
+      content.innerHTML =
+        '<p class="error">Sorry — this page could not be loaded. Please try again.</p>';
+      console.error(err);
+    } finally {
+      content.classList.remove("is-loading");
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function route() {
+    loadPage(parseHash());
+  }
+
+  // Hash navigation for internal pages
+  nav.addEventListener("click", function (e) {
+    const a = e.target.closest("a");
+    if (!a || !nav.contains(a)) return;
+
+    const page = a.getAttribute("data-page");
+    if (!page || !pages.has(page)) return; // external links pass through
+
+    e.preventDefault();
+    const next = "#!" + page;
+    if (location.hash !== next) location.hash = next;
+    else route();
+  });
+
+  // Brand link in header
+  document.querySelector(".brand")?.addEventListener("click", function (e) {
+    const a = e.target.closest("a[data-page]");
+    if (!a) return;
+    e.preventDefault();
+    const page = a.getAttribute("data-page");
+    const next = "#!" + page;
+    if (location.hash !== next) location.hash = next;
+    else route();
+  });
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      const open = document.body.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+  </script>
 </body>
 </html>
